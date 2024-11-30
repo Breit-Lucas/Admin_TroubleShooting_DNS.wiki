@@ -1,4 +1,4 @@
-# Situation 2
+# Deuxième situation
 
 ## Constatation du problème
 
