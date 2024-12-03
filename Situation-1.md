@@ -28,6 +28,30 @@ Soa :
 
 ![image](https://github.com/user-attachments/assets/d397ef53-02ba-4b9b-8bb1-ce2fc2b16793)
 
+* Requêtes dig (suite à la correction)
+
+Je vais commencer par faire un dig de la machine direction vers le resolver.
+
+![image](https://github.com/user-attachments/assets/a268b16c-3aaf-4bcd-a7cb-a8fc485c1e50)
+
+On a deux choses intéressantes ici, la première c'est qu'on a pas de réponse. La deuxième c'est que le message d'erreur dit "recursion requested but not available". Il y a donc un lien avec les requêtes récursives. 
+
+Je vais aussi faire un dig vers le soa pour voir que tout est good de ce coté là.
+
+![image](https://github.com/user-attachments/assets/a08b72af-e892-486d-93e6-74ba36d6575c)
+
+Tout est ok.
+
+Le problème est surement dans le fichier de configuration. Mais avant tout ça on peut encore un peu creuser en lançant une **trace wireshark**
+
+* Trace wireshark
+
+Je vais faire une capture wireshark entre le switch et le resolver.
+
+![image](https://github.com/user-attachments/assets/0f8802e0-e137-4280-87b4-245984a0b77f)
+
+Donc on a la confirmation que lors de la réponse de la requête dns envoyée, si on va dans l'onglet dns et ensuite dans les flags. Le flag concernant les requêtes récursives spécifie que la machine direction n'a pas le droit de faire des requêtes récursives.
+
 * Trouver l'endroit du fichier named.conf et verifier son contenu
 
 Il y a une erreur de configuration dans le fichier named.conf du resolver
