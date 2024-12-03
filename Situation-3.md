@@ -14,19 +14,23 @@ En revanche pour le www.woodytoys.lab on a la même erreur que dans la situation
 
 ## Symptômes
 
-Je vais vérifier les fichiers de configuration du resolver et du SOA.
+* Commande dig
 
-Je check dans le resolver : 
+Je vais commencer par un dig de la machine direction vers le resolver.
 
-![image](https://github.com/user-attachments/assets/a75dc25e-b041-4acb-979c-40d7b2f0d085)
+![image](https://github.com/user-attachments/assets/7c8ac436-03e3-4bb3-8b37-a0763a588c1d)
 
-Ici il manque la configuration direct et inverse des zones.
+Ici, on n'a aucune réponse. Au lieu de "Answer Section" on reçoit "Authority Section" qui spécifie qu'ici le redirection de la requête par le resolver n'a pas abouti car le nom de domaine mail.woodytoys.lab n'a pas pu être résolu le serveur dns racine.
 
-Et dans le SOA c'est ok.
+Et un dig vers le soa.
 
-![image](https://github.com/user-attachments/assets/edf4ea6f-7b95-4be5-a031-ed82e57769f3)
+![image](https://github.com/user-attachments/assets/3efd1fc9-8d63-408b-87c1-ab2db29f916f)
 
-Et également je fais un "netstat -nltpu" dans le resolver et le SOA.
+Tout est ok.
+
+* Commande netstat
+
+Je fais un "netstat -nltpu" dans le resolver et le SOA.
 
 ![image](https://github.com/user-attachments/assets/acf7acae-7483-4beb-ab32-12b9e891a96e)
 
@@ -35,6 +39,14 @@ Ok pour le resolver.
 ![image](https://github.com/user-attachments/assets/ddee8c0e-eebf-4339-9ef6-87e3e7ca4cf6)
 
 Ok pour le SOA.
+
+* Capture wireshark
+
+Pour confirmer et visualiser autrement le problème je vais faire une **capture wireshark** entre le switch et le resolver. 
+
+![image](https://github.com/user-attachments/assets/8dc643ed-2493-4dff-bea0-a7dc037dd031)
+
+Ici on voit dans la réponse de la requête "Reply code : No such name" qui justifie le fait que la requête n'abouti jamais. C'est en fait que le resolver ne connait pas le nom de domaine (zone) demandé dans la requête dig que l'on fait. Ducoup on est redirigé vers l'extérieur du réseau.
 
 ## Explication du bug
 
